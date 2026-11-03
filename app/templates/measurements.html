@@ -1,0 +1,189 @@
+{% extends "base.html" %}
+
+{% block title %}
+Measurements - Flight Analyzer
+{% endblock %}
+
+{% block content %}
+
+<div class="row mt-5">
+
+    <div class="col-lg-4">
+
+        <div class="feature-card">
+
+            <p class="hero-label">
+                FLIGHT DATA
+            </p>
+
+            <h2 class="mb-2">
+                Add Measurement
+            </h2>
+
+            <p class="text-muted mb-4">
+                Analysis: <strong>{{ flight.name }}</strong>
+            </p>
+
+            <form method="POST">
+
+                {{ form.hidden_tag() }}
+
+                <div class="mb-3">
+                    {{ form.time_s.label(class="form-label fw-semibold") }}
+                    {{ form.time_s(class="form-control", placeholder="Example: 10") }}
+
+                    {% for error in form.time_s.errors %}
+                        <div class="text-danger mt-1">
+                            {{ error }}
+                        </div>
+                    {% endfor %}
+                </div>
+
+                <div class="mb-3">
+                    {{ form.altitude_m.label(class="form-label fw-semibold") }}
+                    {{ form.altitude_m(class="form-control", placeholder="Example: 1500") }}
+
+                    {% for error in form.altitude_m.errors %}
+                        <div class="text-danger mt-1">
+                            {{ error }}
+                        </div>
+                    {% endfor %}
+                </div>
+
+                <div class="mb-3">
+                    {{ form.velocity_m_s.label(class="form-label fw-semibold") }}
+                    {{ form.velocity_m_s(class="form-control", placeholder="Example: 180") }}
+
+                    {% for error in form.velocity_m_s.errors %}
+                        <div class="text-danger mt-1">
+                            {{ error }}
+                        </div>
+                    {% endfor %}
+                </div>
+
+                <div class="mb-3">
+                    {{ form.temperature_c.label(class="form-label fw-semibold") }}
+                    {{ form.temperature_c(class="form-control", placeholder="Example: -5") }}
+
+                    {% for error in form.temperature_c.errors %}
+                        <div class="text-danger mt-1">
+                            {{ error }}
+                        </div>
+                    {% endfor %}
+                </div>
+
+                <div class="mb-4">
+                    {{ form.pressure_hpa.label(class="form-label fw-semibold") }}
+                    {{ form.pressure_hpa(class="form-control", placeholder="Example: 850") }}
+
+                    {% for error in form.pressure_hpa.errors %}
+                        <div class="text-danger mt-1">
+                            {{ error }}
+                        </div>
+                    {% endfor %}
+                </div>
+
+                {{ form.submit(class="btn btn-analysis") }}
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <div class="col-lg-8">
+
+        <div class="feature-card">
+
+            <div class="d-flex justify-content-between align-items-center mb-4">
+
+                <div>
+                    <p class="hero-label mb-1">
+                        RECORDED DATA
+                    </p>
+
+                    <h2 class="mb-0">
+                        Measurements
+                    </h2>
+                </div>
+
+                <div class="d-flex align-items-center gap-2">
+
+                    <span class="badge bg-secondary">
+                        {{ measurements|length }} measurements
+                    </span>
+
+                    {% if measurements %}
+                        <a
+                            href="{{ url_for('main.results', analysis_id=flight.id) }}"
+                            class="btn btn-analysis"
+                        >
+                            View Results
+                        </a>
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+
+            {% if measurements %}
+
+                <div class="table-responsive">
+
+                    <table class="table table-hover align-middle">
+
+                        <thead>
+                            <tr>
+                                <th>Time [s]</th>
+                                <th>Altitude [m]</th>
+                                <th>Velocity [m/s]</th>
+                                <th>Temperature [°C]</th>
+                                <th>Pressure [hPa]</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for measurement in measurements %}
+
+                                <tr>
+                                    <td>{{ measurement.time_s }}</td>
+                                    <td>{{ measurement.altitude_m }}</td>
+                                    <td>{{ measurement.velocity_m_s }}</td>
+                                    <td>{{ measurement.temperature_c }}</td>
+                                    <td>{{ measurement.pressure_hpa }}</td>
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            {% else %}
+
+                <div class="text-center py-5">
+
+                    <h5>
+                        No measurements yet
+                    </h5>
+
+                    <p class="text-muted">
+                        Add the first flight measurement using the form.
+                    </p>
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

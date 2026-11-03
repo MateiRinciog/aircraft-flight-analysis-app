@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+
+{% block title %}
+History - Flight Analyzer
+{% endblock %}
+
+{% block content %}
+
+<div class="mt-5">
+
+    <div class="mb-4">
+
+        <p class="hero-label">
+            SAVED ANALYSES
+        </p>
+
+        <h1>
+            Analysis History
+        </h1>
+
+        <p class="text-muted">
+            View, continue or delete previously created flight analyses.
+        </p>
+
+    </div>
+
+
+    {% if flights %}
+
+        <div class="row g-4">
+
+            {% for flight in flights %}
+
+                <div class="col-lg-6">
+
+                    <div class="history-card">
+
+                        <div class="d-flex justify-content-between align-items-start">
+
+                            <div>
+
+                                <h3>
+                                    {{ flight.name }}
+                                </h3>
+
+                                <p class="text-muted mb-2">
+                                    Created:
+                                    {{ flight.created_at.strftime("%d %b %Y - %H:%M") }}
+                                </p>
+
+                                <p class="history-measurements">
+                                    {{ flight.measurements|length }}
+                                    measurements
+                                </p>
+
+                            </div>
+
+                            <span class="history-id">
+                                #{{ flight.id }}
+                            </span>
+
+                        </div>
+
+
+                        <div class="history-actions mt-4">
+
+                            <a
+                                href="{{ url_for('main.measurements', analysis_id=flight.id) }}"
+                                class="btn btn-analysis"
+                            >
+                                Measurements
+                            </a>
+
+
+                            {% if flight.measurements %}
+
+                                <a
+                                    href="{{ url_for('main.results', analysis_id=flight.id) }}"
+                                    class="btn btn-outline-secondary"
+                                >
+                                    Results
+                                </a>
+
+                            {% endif %}
+
+
+                            <form
+                                method="POST"
+                                action="{{ url_for('main.delete_analysis', analysis_id=flight.id) }}"
+                                class="d-inline"
+                                onsubmit="return confirm('Are you sure you want to delete this analysis?');"
+                            >
+
+                                {{ delete_form.hidden_tag() }}
+
+                                {{ delete_form.submit(
+                                    class="btn btn-outline-danger"
+                                ) }}
+
+                            </form>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+
+    {% else %}
+
+        <div class="feature-card text-center py-5">
+
+            <h4>
+                No analyses yet
+            </h4>
+
+            <p class="text-muted">
+                Create your first flight analysis to see it here.
+            </p>
+
+            <a
+                href="{{ url_for('main.new_analysis') }}"
+                class="btn btn-analysis mt-2"
+            >
+                Create Analysis
+            </a>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

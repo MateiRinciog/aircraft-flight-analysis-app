@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+
+{% block title %}
+Home - Flight Analyzer
+{% endblock %}
+
+{% block content %}
+
+<section class="hero-section text-center">
+
+    <p class="hero-label">
+        AIRCRAFT DATA ANALYSIS
+    </p>
+
+    <h1 class="display-3 fw-bold">
+        Flight Analyzer
+    </h1>
+
+    <p class="lead mt-3">
+        Turn flight measurements into clear and useful information.
+    </p>
+
+    <p class="hero-description">
+        Enter aircraft flight data and let the application automatically
+        calculate flight parameters, identify flight phases and generate
+        graphical results.
+    </p>
+
+    <div class="mt-4">
+        <a
+            href="{{ url_for('main.new_analysis') }}"
+            class="btn btn-analysis btn-lg"
+        >
+            Start New Analysis
+        </a>
+    </div>
+
+</section>
+
+<section class="features-section">
+
+    <div class="row text-center g-4">
+
+        <div class="col-md-4">
+            <div class="feature-card">
+
+                <div class="feature-number">
+                    STEP 1
+                </div>
+
+                <h3>
+                    Enter Data
+                </h3>
+
+                <p>
+                    Add measurements such as time, altitude,
+                    velocity, temperature and pressure.
+                </p>
+
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="feature-card">
+
+                <div class="feature-number">
+                    STEP 2
+                </div>
+
+                <h3>
+                    Analyze Flight
+                </h3>
+
+                <p>
+                    Flight parameters and flight phases are
+                    calculated automatically from the entered data.
+                </p>
+
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="feature-card">
+
+                <div class="feature-number">
+                    STEP 3
+                </div>
+
+                <h3>
+                    View Results
+                </h3>
+
+                <p>
+                    Explore calculated values, statistics and
+                    graphical representations of the flight.
+                </p>
+
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

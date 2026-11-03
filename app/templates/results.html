@@ -1,0 +1,388 @@
+{% extends "base.html" %}
+
+{% block title %}
+Results - Flight Analyzer
+{% endblock %}
+
+{% block content %}
+
+<div class="mt-5">
+
+    <div class="mb-4">
+
+        <p class="hero-label">
+            FLIGHT ANALYSIS
+        </p>
+
+        <h1>
+            Analysis Results
+        </h1>
+
+        <p class="text-muted">
+            Analysis: <strong>{{ flight.name }}</strong>
+        </p>
+
+    </div>
+
+
+    <div class="row g-3 mb-5">
+
+        <div class="col-md-4 col-lg-2">
+            <div class="statistics-card">
+
+                <p>
+                    Duration
+                </p>
+
+                <h3>
+                    {{ "%.1f"|format(statistics.duration) }}
+                </h3>
+
+                <span>
+                    s
+                </span>
+
+            </div>
+        </div>
+
+
+        <div class="col-md-4 col-lg-2">
+            <div class="statistics-card">
+
+                <p>
+                    Max Altitude
+                </p>
+
+                <h3>
+                    {{ "%.1f"|format(statistics.max_altitude) }}
+                </h3>
+
+                <span>
+                    m
+                </span>
+
+            </div>
+        </div>
+
+
+        <div class="col-md-4 col-lg-2">
+            <div class="statistics-card">
+
+                <p>
+                    Max Velocity
+                </p>
+
+                <h3>
+                    {{ "%.1f"|format(statistics.max_velocity) }}
+                </h3>
+
+                <span>
+                    m/s
+                </span>
+
+            </div>
+        </div>
+
+
+        <div class="col-md-4 col-lg-2">
+            <div class="statistics-card">
+
+                <p>
+                    Max Mach
+                </p>
+
+                <h3>
+                    {{ "%.3f"|format(statistics.max_mach) }}
+                </h3>
+
+                <span>
+                    Mach
+                </span>
+
+            </div>
+        </div>
+
+
+        <div class="col-md-4 col-lg-2">
+            <div class="statistics-card">
+
+                <p>
+                    Max ROC
+                </p>
+
+                {% if statistics.max_roc is not none %}
+
+                    <h3>
+                        {{ "%.1f"|format(statistics.max_roc) }}
+                    </h3>
+
+                    <span>
+                        m/s
+                    </span>
+
+                {% else %}
+
+                    <h3>
+                        —
+                    </h3>
+
+                {% endif %}
+
+            </div>
+        </div>
+
+
+        <div class="col-md-4 col-lg-2">
+            <div class="statistics-card">
+
+                <p>
+                    Min ROC
+                </p>
+
+                {% if statistics.min_roc is not none %}
+
+                    <h3>
+                        {{ "%.1f"|format(statistics.min_roc) }}
+                    </h3>
+
+                    <span>
+                        m/s
+                    </span>
+
+                {% else %}
+
+                    <h3>
+                        —
+                    </h3>
+
+                {% endif %}
+
+            </div>
+        </div>
+
+    </div>
+
+
+    <div class="feature-card">
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+
+            <div>
+
+                <p class="hero-label mb-1">
+                    PROCESSED DATA
+                </p>
+
+                <h2 class="mb-0">
+                    Flight Parameters
+                </h2>
+
+            </div>
+
+
+            <a
+                href="{{ url_for('main.measurements', analysis_id=flight.id) }}"
+                class="btn btn-outline-secondary"
+            >
+                Back to Measurements
+            </a>
+
+        </div>
+
+
+        <div class="table-responsive">
+
+            <table class="table table-hover align-middle">
+
+                <thead>
+
+                    <tr>
+                        <th>Time [s]</th>
+                        <th>Altitude [m]</th>
+                        <th>Velocity [m/s]</th>
+                        <th>Density [kg/m³]</th>
+                        <th>Sound Speed [m/s]</th>
+                        <th>Mach</th>
+                        <th>Dynamic Pressure [Pa]</th>
+                        <th>ROC [m/s]</th>
+                        <th>Phase</th>
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    {% for result in results %}
+
+                        <tr>
+
+                            <td>
+                                {{ "%.1f"|format(result.time_s) }}
+                            </td>
+
+                            <td>
+                                {{ "%.1f"|format(result.altitude_m) }}
+                            </td>
+
+                            <td>
+                                {{ "%.1f"|format(result.velocity_m_s) }}
+                            </td>
+
+                            <td>
+                                {{ "%.3f"|format(result.density) }}
+                            </td>
+
+                            <td>
+                                {{ "%.1f"|format(result.speed_of_sound) }}
+                            </td>
+
+                            <td>
+                                {{ "%.3f"|format(result.mach) }}
+                            </td>
+
+                            <td>
+                                {{ "%.1f"|format(result.dynamic_pressure) }}
+                            </td>
+
+                            <td>
+
+                                {% if result.roc is not none %}
+
+                                    {{ "%.1f"|format(result.roc) }}
+
+                                {% else %}
+
+                                    —
+
+                                {% endif %}
+
+                            </td>
+
+                            <td>
+
+                                <span class="phase-badge">
+                                    {{ result.phase }}
+                                </span>
+
+                            </td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+    <div class="mt-5">
+
+        <div class="mb-4">
+
+            <p class="hero-label">
+                VISUAL ANALYSIS
+            </p>
+
+            <h2>
+                Flight Charts
+            </h2>
+
+            <p class="text-muted">
+                Graphical representation of the main flight parameters.
+            </p>
+
+        </div>
+
+
+        <div class="row g-4">
+
+            <div class="col-lg-6">
+
+                <div class="chart-card">
+
+                    <img
+                        src="data:image/png;base64,{{ charts.altitude }}"
+                        class="img-fluid"
+                        alt="Altitude versus time chart"
+                    >
+
+                </div>
+
+            </div>
+
+
+            <div class="col-lg-6">
+
+                <div class="chart-card">
+
+                    <img
+                        src="data:image/png;base64,{{ charts.velocity }}"
+                        class="img-fluid"
+                        alt="Velocity versus time chart"
+                    >
+
+                </div>
+
+            </div>
+
+
+            <div class="col-lg-6">
+
+                <div class="chart-card">
+
+                    <img
+                        src="data:image/png;base64,{{ charts.mach }}"
+                        class="img-fluid"
+                        alt="Mach number versus time chart"
+                    >
+
+                </div>
+
+            </div>
+
+
+            <div class="col-lg-6">
+
+                <div class="chart-card">
+
+                    <img
+                        src="data:image/png;base64,{{ charts.dynamic_pressure }}"
+                        class="img-fluid"
+                        alt="Dynamic pressure versus time chart"
+                    >
+
+                </div>
+
+            </div>
+
+
+            {% if charts.roc %}
+
+                <div class="col-lg-6 offset-lg-3">
+
+                    <div class="chart-card">
+
+                        <img
+                            src="data:image/png;base64,{{ charts.roc }}"
+                            class="img-fluid"
+                            alt="Rate of climb versus time chart"
+                        >
+
+                    </div>
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
